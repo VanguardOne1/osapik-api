@@ -1,0 +1,58 @@
+{
+  "name": "osapik",
+  "version": "0.2.0",
+  "description": "Temporary OpenAI-compatible gateway for locally hosted AI models.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "osapik": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "prebuild": "node scripts/sync-version.mjs",
+    "predev": "node scripts/sync-version.mjs",
+    "prerelay": "node scripts/sync-version.mjs",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "dev": "tsx src/index.ts",
+    "relay": "tsx src/relay/index.ts",
+    "release:local": "npm run sea:prep && node scripts/build-sea.mjs && node scripts/package-release.mjs",
+    "presea:prep": "node scripts/sync-version.mjs && npm run build && npm run sea:bundle",
+    "sea:bundle": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node20 --outfile=dist/sea-entry.cjs",
+    "start": "node dist/index.js",
+    "pack:local": "npm pack",
+    "prepack": "npm run build",
+    "sea:prep": "node --experimental-sea-config sea-config.json"
+  },
+  "keywords": [
+    "ollama",
+    "openai",
+    "gateway",
+    "cli",
+    "local-ai"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "commander": "^14.0.2",
+    "fastify": "^5.6.1",
+    "ws": "^8.18.3",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.7",
+    "@types/node": "^24.9.1",
+    "@types/ws": "^8.18.1",
+    "postject": "^1.0.0-alpha.6",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "main": "./dist/sea-entry.cjs",
+  "output": "./dist/osapik.blob",
+  "disableExperimentalSEAWarning": true
+}
